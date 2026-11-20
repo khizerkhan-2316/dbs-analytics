@@ -1,0 +1,177 @@
+<?xml version="1.0" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="662pt" height="513pt" viewBox="0.00 0.00 661.91 513.00">
+<g id="graph0" class="graph" transform="translate(3.2172961130296756,499.99891664462535) scale(1)" data-name="oltp_er">
+
+<polygon fill="white" stroke="none" points="-4,4 -4,-509 657.91,-509 657.91,4 -4,4" style=""/>
+<!-- customer -->
+<g id="node1" class="node" pointer-events="visible" data-name="customer">
+
+<polygon fill="#dbe7f5" stroke="none" points="580.41,-480 580.41,-504 653.41,-504 653.41,-480 580.41,-480" style=""/>
+<polyline fill="none" stroke="black" points="580.41,-480 653.41,-480" style=""/>
+<text text-anchor="start" x="589.9" y="-489.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" style="">customer</text>
+<text text-anchor="start" x="584.23" y="-466.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00" style="">customer_id</text>
+<text text-anchor="start" x="584.41" y="-443.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">name</text>
+<text text-anchor="start" x="584.41" y="-421.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">email</text>
+<text text-anchor="start" x="584.41" y="-399.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">city</text>
+<text text-anchor="start" x="584.41" y="-377.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">country</text>
+<text text-anchor="start" x="584.41" y="-355.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">created_at</text>
+<polygon fill="none" stroke="black" points="578.91,-347 578.91,-505 653.91,-505 653.91,-347 578.91,-347" style=""/>
+</g>
+<!-- order -->
+<g id="node2" class="node" pointer-events="visible" data-name="order">
+
+<polygon fill="#dbe7f5" stroke="none" points="303.91,-268 303.91,-292 369.91,-292 369.91,-268 303.91,-268" style=""/>
+<polyline fill="none" stroke="black" points="303.91,-268 369.91,-268" style=""/>
+<text text-anchor="start" x="321.57" y="-277.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" style="">order</text>
+<text text-anchor="start" x="307.91" y="-254.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00" style="">order_id</text>
+<text text-anchor="start" x="307.89" y="-231.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">ordered_at</text>
+<text text-anchor="start" x="307.91" y="-209.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">status</text>
+<polygon fill="none" stroke="black" points="302.91,-201 302.91,-293 370.91,-293 370.91,-201 302.91,-201" style=""/>
+</g>
+<!-- places -->
+<g id="node7" class="node" pointer-events="visible" data-name="places">
+
+<polygon fill="white" stroke="black" points="474.91,-415 420.91,-386 474.91,-357 528.91,-386 474.91,-415" style=""/>
+<text text-anchor="middle" x="474.91" y="-382.4" font-family="Helvetica,sans-Serif" font-size="12.00" style="">places</text>
+</g>
+<!-- order&#45;&gt;places -->
+<g id="edge1" class="edge" data-name="order-&gt;places">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M372.26,-279.25C398.83,-306.41 435.24,-343.62 456.92,-365.78" style=""/>
+<path fill="none" stroke="none" stroke-width="1.2" d="M370.83,-280.65C397.4,-307.81 433.81,-345.02 455.49,-367.18" style=""/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M369.4,-282.05C395.97,-309.2 432.38,-346.42 454.06,-368.58" style=""/>
+</g>
+<!-- sold_at -->
+<g id="node8" class="node" pointer-events="visible" data-name="sold_at">
+
+<polygon fill="white" stroke="black" points="474.91,-270 420.91,-241 474.91,-212 528.91,-241 474.91,-270" style=""/>
+<text text-anchor="middle" x="474.91" y="-237.4" font-family="Helvetica,sans-Serif" font-size="12.00" style="">sold_at</text>
+</g>
+<!-- order&#45;&gt;sold_at -->
+<g id="edge3" class="edge" data-name="order-&gt;sold_at">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M370.74,-243.55C386.7,-242.85 406.21,-241.98 423.94,-241.2" style=""/>
+<path fill="none" stroke="none" stroke-width="1.2" d="M370.83,-245.55C386.79,-244.84 406.3,-243.98 424.03,-243.2" style=""/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M370.92,-247.55C386.88,-246.84 406.38,-245.98 424.12,-245.2" style=""/>
+</g>
+<!-- order_line -->
+<g id="node3" class="node" pointer-events="visible" data-name="order_line">
+
+<polygon fill="#dbe7f5" stroke="none" points="5,-184 5,-208 73,-208 73,-184 5,-184" style=""/>
+<polyline fill="none" stroke="black" points="5,-184 73,-184" style=""/>
+<text text-anchor="start" x="9.99" y="-193.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" style="">order_line</text>
+<text text-anchor="start" x="9" y="-170.2" font-family="Helvetica,sans-Serif" font-style="italic" text-decoration="underline" font-size="12.00" style="">line_no</text>
+<text text-anchor="start" x="9" y="-147.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">quantity</text>
+<text text-anchor="start" x="9" y="-125.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">unit_price</text>
+<polygon fill="none" stroke="black" points="4,-117 4,-209 74,-209 74,-117 4,-117" style=""/>
+<polygon fill="none" stroke="black" points="0,-113 0,-213 78,-213 78,-113 0,-113" style=""/>
+</g>
+<!-- contains -->
+<g id="node9" class="node" pointer-events="visible" data-name="contains">
+
+<polygon fill="white" stroke="black" points="190.45,-260.03 136.49,-231 190.45,-201.97 244.41,-231 190.45,-260.03" style=""/>
+<polygon fill="none" stroke="black" points="190.45,-264.58 128.05,-231 190.45,-197.42 252.86,-231 190.45,-264.58" style=""/>
+<text text-anchor="middle" x="190.45" y="-227.4" font-family="Helvetica,sans-Serif" font-size="12.00" style="">contains</text>
+</g>
+<!-- order_line&#45;&gt;contains -->
+<g id="edge5" class="edge" data-name="order_line-&gt;contains">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M78.54,-178.34C102.58,-189.28 133.46,-203.33 156.66,-213.88" style=""/>
+<path fill="none" stroke="none" stroke-width="1.2" d="M77.71,-180.16C101.75,-191.1 132.63,-205.15 155.83,-215.7" style=""/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M76.89,-181.98C100.93,-192.92 131.8,-206.97 155,-217.52" style=""/>
+</g>
+<!-- of -->
+<g id="node10" class="node" pointer-events="visible" data-name="of">
+
+<polygon fill="white" stroke="black" points="190.45,-139 136.45,-110 190.45,-81 244.45,-110 190.45,-139" style=""/>
+<text text-anchor="middle" x="190.45" y="-106.4" font-family="Helvetica,sans-Serif" font-size="12.00" style="">of</text>
+</g>
+<!-- order_line&#45;&gt;of -->
+<g id="edge7" class="edge" data-name="order_line-&gt;of">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M77.05,-147.74C101.6,-139.03 133.3,-127.79 156.66,-119.51" style=""/>
+<path fill="none" stroke="none" stroke-width="1.2" d="M77.71,-149.63C102.27,-140.92 133.97,-129.68 157.32,-121.39" style=""/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M78.38,-151.51C102.94,-142.8 134.63,-131.56 157.99,-123.28" style=""/>
+</g>
+<!-- store -->
+<g id="node4" class="node" pointer-events="visible" data-name="store">
+
+<polygon fill="#dbe7f5" stroke="none" points="591.41,-279 591.41,-303 641.41,-303 641.41,-279 591.41,-279" style=""/>
+<polyline fill="none" stroke="black" points="591.41,-279 641.41,-279" style=""/>
+<text text-anchor="start" x="601.74" y="-288.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" style="">store</text>
+<text text-anchor="start" x="595.06" y="-265.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00" style="">store_id</text>
+<text text-anchor="start" x="595.41" y="-242.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">name</text>
+<text text-anchor="start" x="595.41" y="-220.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">city</text>
+<text text-anchor="start" x="595.41" y="-198.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">region</text>
+<text text-anchor="start" x="595.39" y="-176.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">channel</text>
+<polygon fill="none" stroke="black" points="590.41,-168 590.41,-304 642.41,-304 642.41,-168 590.41,-168" style=""/>
+</g>
+<!-- product -->
+<g id="node5" class="node" pointer-events="visible" data-name="product">
+
+<polygon fill="#dbe7f5" stroke="none" points="304.91,-133 304.91,-157 368.91,-157 368.91,-133 304.91,-133" style=""/>
+<polyline fill="none" stroke="black" points="304.91,-133 368.91,-133" style=""/>
+<text text-anchor="start" x="314.58" y="-142.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" style="">product</text>
+<text text-anchor="start" x="308.89" y="-119.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00" style="">product_id</text>
+<text text-anchor="start" x="308.91" y="-96.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">name</text>
+<text text-anchor="start" x="308.91" y="-74.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">item_type</text>
+<text text-anchor="start" x="308.91" y="-52.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">color</text>
+<text text-anchor="start" x="308.91" y="-30.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">size</text>
+<text text-anchor="start" x="308.91" y="-8.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">price</text>
+<polygon fill="none" stroke="black" points="303.91,0 303.91,-158 369.91,-158 369.91,0 303.91,0" style=""/>
+</g>
+<!-- belongs_to -->
+<g id="node11" class="node" pointer-events="visible" data-name="belongs_to">
+
+<polygon fill="white" stroke="black" points="474.91,-108 420.91,-79 474.91,-50 528.91,-79 474.91,-108" style=""/>
+<text text-anchor="middle" x="474.91" y="-75.4" font-family="Helvetica,sans-Serif" font-size="12.00" style="">belongs_to</text>
+</g>
+<!-- product&#45;&gt;belongs_to -->
+<g id="edge9" class="edge" data-name="product-&gt;belongs_to">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M369.79,-77C384.71,-77 402.9,-77 419.87,-77" style=""/>
+<path fill="none" stroke="none" stroke-width="1.2" d="M369.79,-79C384.71,-79 402.9,-79 419.87,-79" style=""/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M369.79,-81C384.71,-81 402.9,-81 419.87,-81" style=""/>
+</g>
+<!-- category -->
+<g id="node6" class="node" pointer-events="visible" data-name="category">
+
+<polygon fill="#dbe7f5" stroke="none" points="581.41,-89 581.41,-113 651.41,-113 651.41,-89 581.41,-89" style=""/>
+<polyline fill="none" stroke="black" points="581.41,-89 651.41,-89" style=""/>
+<text text-anchor="start" x="591.4" y="-98.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" style="">category</text>
+<text text-anchor="start" x="585.39" y="-75.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00" style="">category_id</text>
+<text text-anchor="start" x="585.41" y="-52.2" font-family="Helvetica,sans-Serif" font-size="12.00" style="">name</text>
+<polygon fill="none" stroke="black" points="580.41,-44 580.41,-114 652.41,-114 652.41,-44 580.41,-44" style=""/>
+</g>
+<!-- places&#45;&gt;customer -->
+<g id="edge2" class="edge" data-name="places-&gt;customer">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M511.11,-396.09C528.36,-401.04 549.37,-407.06 568.01,-412.41" style=""/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="566.92,-415.74 577.5,-415.13 568.85,-409.01 566.92,-415.74" style=""/>
+</g>
+<!-- sold_at&#45;&gt;store -->
+<g id="edge4" class="edge" data-name="sold_at-&gt;store">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M526.27,-239.19C543.68,-238.57 562.85,-237.88 578.93,-237.31" style=""/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="578.87,-240.81 588.73,-236.96 578.62,-233.82 578.87,-240.81" style=""/>
+</g>
+<!-- contains&#45;&gt;order -->
+<g id="edge6" class="edge" data-name="contains-&gt;order">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M243.2,-236.73C258.91,-238.47 276.04,-240.37 291.24,-242.05" style=""/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="290.83,-245.53 301.16,-243.15 291.61,-238.57 290.83,-245.53" style=""/>
+</g>
+<!-- of&#45;&gt;product -->
+<g id="edge8" class="edge" data-name="of-&gt;product">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M229.79,-101.77C249.21,-97.61 272.86,-92.53 292.91,-88.23" style=""/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="293.41,-91.7 302.46,-86.18 291.94,-84.86 293.41,-91.7" style=""/>
+</g>
+<!-- belongs_to&#45;&gt;category -->
+<g id="edge10" class="edge" data-name="belongs_to-&gt;category">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M529.84,-79C542.74,-79 556.4,-79 568.93,-79" style=""/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="568.72,-82.5 578.72,-79 568.72,-75.5 568.72,-82.5" style=""/>
+</g>
+</g>
+</svg>
