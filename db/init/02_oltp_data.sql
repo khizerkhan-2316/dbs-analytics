@@ -148,3 +148,69 @@ SELECT d.new_id,
        c.created_at + interval '30 days'
 FROM dup d
 JOIN customers c ON c.customer_id = d.src_id;
+
+-- ---------------------------------------------------------------------------
+-- Orders (about 300 000, 2024-01-01 to 2025-12-31)
+-- ---------------------------------------------------------------------------
+WITH days AS (
+    SELECT d::date AS day,
+           (ARRAY[0.80,0.75,0.85,0.90,0.95,0.90,0.80,0.85,0.95,1.00,1.40,1.80])
+               [extract(month FROM d)::int]
+           * CASE WHEN extract(isodow FROM d) IN (6, 7) THEN 1.15 ELSE 1.0 END AS factor
+    FROM generate_series(date '2024-01-01', date '2025-12-31', interval '1 day') AS d
+),
+counts AS (
+    SELECT day, round(400 * factor * (0.85 + random() * 0.30))::int AS n
+    FROM days
+),
+raw AS (
+    SELECT c.day, k, random() AS r_time, random() AS r_cust, random() AS r_channel,
+           random() AS r_store, random() AS r_status
+    FROM counts c
+    CROSS JOIN LATERAL generate_series(1, c.n) AS k
+)
+INSERT INTO orders (order_id, customer_id, store_id, ordered_at, status)
+SELECT row_number() OVER (ORDER BY day, k),
+       1 + floor(20400 * power(r_cust, 1.5))::int,
+       CASE WHEN r_channel < 0.40 THEN 19 + floor(r_store * 2)::int
+            ELSE 1 + floor(r_store * 18)::int END,
+       day + interval '8 hours' + r_time * interval '15 hours',
+       CASE WHEN r_status < 0.92 THEN 'completed'
+            WHEN r_status < 0.97 THEN 'cancelled'
+            ELSE 'returned' END
+FROM raw;
+
+-- ---------------------------------------------------------------------------
+-- Order lines (about 1 million)
+-- ---------------------------------------------------------------------------
+WITH o AS (
+    SELECT order_id,
+           1 + floor(random() * 5.6)::int                AS n_lines,
+           1 + floor(500 * power(random(), 1.6))::int    AS first_product,
+           random()                                      AS r_pair
+    FROM orders
+),
+l AS (
+    SELECT o.order_id,
+           k AS line_no,
+           CASE WHEN k = 1 THEN o.first_product
+                WHEN k = 2 AND o.first_product <= 60 AND o.r_pair < 0.55
+                     THEN o.first_product + 300           -- the co-purchase pattern
+                ELSE 1 + floor(500 * power(random(), 1.6))::int
+           END AS product_id,
+           random() AS r_qty
+    FROM o
+    CROSS JOIN LATERAL generate_series(1, o.n_lines) AS k
+)
+INSERT INTO order_lines (order_id, line_no, product_id, quantity, unit_price)
+SELECT l.order_id,
+       l.line_no,
+       l.product_id,
+       CASE WHEN l.r_qty < 0.003 THEN -1                  -- bad data
+            WHEN l.r_qty < 0.005 THEN 0                   -- bad data
+            ELSE 1 + floor(power((l.r_qty - 0.005) / 0.995, 3) * 3)::int END,
+       p.price
+FROM l
+JOIN products p USING (product_id);
+
+ANALYZE;
