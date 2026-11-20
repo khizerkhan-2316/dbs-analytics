@@ -77,3 +77,74 @@ SELECT i,
        initcap(item_type) || ' ' || lpad(i::text, 3, '0'),
        item_type, category_id, color, size, price
 FROM picked;
+
+-- ---------------------------------------------------------------------------
+-- Customers (20 000 clean, then 400 duplicates)
+-- ---------------------------------------------------------------------------
+WITH base AS (
+    SELECT id, random() AS r_first, random() AS r_last, random() AS r_country,
+           random() AS r_city, random() AS r_dirty, random() AS r_variant, random() AS r_created
+    FROM generate_series(1, 20000) AS id
+),
+named AS (
+    SELECT b.*,
+           (ARRAY['Anna','Mads','Sofie','Lucas','Emma','Oliver','Ida','William','Freja','Noah',
+                  'Clara','Victor','Laura','Emil','Maja','Magnus','Ella','Frederik','Alma','Oscar'])
+               [1 + floor(r_first * 20)::int] AS first_name,
+           (ARRAY['Jensen','Nielsen','Hansen','Pedersen','Andersen','Christensen','Larsen',
+                  'Sørensen','Rasmussen','Jørgensen','Petersen','Madsen','Kristensen','Olsen',
+                  'Thomsen','Khan','Ali','Berg','Holm','Lund'])
+               [1 + floor(r_last * 20)::int] AS last_name,
+           CASE WHEN r_country < 0.90 THEN 'Denmark'
+                WHEN r_country < 0.95 THEN 'Sweden'
+                WHEN r_country < 0.98 THEN 'Norway'
+                ELSE 'Germany' END AS country
+    FROM base b
+),
+located AS (
+    SELECT n.*,
+           CASE country
+               WHEN 'Denmark' THEN
+                   (ARRAY['København','København','København','København','Aarhus','Aarhus','Aarhus',
+                          'Odense','Odense','Aalborg','Aalborg','Esbjerg','Roskilde','Kolding',
+                          'Vejle','Herning','Randers','Frederiksberg','Næstved','Hillerød'])
+                       [1 + floor(r_city * 20)::int]
+               WHEN 'Sweden'  THEN (ARRAY['Malmö','Göteborg','Stockholm'])[1 + floor(r_city * 3)::int]
+               WHEN 'Norway'  THEN (ARRAY['Oslo','Bergen'])[1 + floor(r_city * 2)::int]
+               ELSE                (ARRAY['Hamburg','Berlin','Kiel'])[1 + floor(r_city * 3)::int]
+           END AS clean_city
+    FROM named n
+)
+INSERT INTO customers (customer_id, name, email, city, country, created_at)
+SELECT id,
+       first_name || ' ' || last_name,
+       lower(first_name) || '.' || lower(last_name) || id || '@example.com',
+       CASE WHEN r_dirty >= 0.12 THEN clean_city          -- 88 % spelled correctly
+            WHEN r_variant < 0.25 THEN lower(clean_city)
+            WHEN r_variant < 0.50 THEN upper(clean_city)
+            WHEN r_variant < 0.75 THEN clean_city || ' '
+            ELSE CASE clean_city
+                     WHEN 'Aarhus'    THEN 'Århus'
+                     WHEN 'København' THEN 'Copenhagen'
+                     WHEN 'Aalborg'   THEN 'Ålborg'
+                     ELSE ' ' || clean_city END
+       END,
+       country,
+       timestamp '2022-01-01' + r_created * interval '4 years'
+FROM located;
+
+-- Duplicates: the same person registered again, with the email typed slightly differently.
+WITH dup AS (
+    SELECT 20000 + g AS new_id, 1 + floor(random() * 20000)::int AS src_id, random() AS r
+    FROM generate_series(1, 400) AS g
+)
+INSERT INTO customers (customer_id, name, email, city, country, created_at)
+SELECT d.new_id,
+       c.name,
+       CASE WHEN d.r < 0.5 THEN upper(left(c.email, 1)) || substr(c.email, 2)
+            ELSE c.email || ' ' END,
+       c.city,
+       c.country,
+       c.created_at + interval '30 days'
+FROM dup d
+JOIN customers c ON c.customer_id = d.src_id;
