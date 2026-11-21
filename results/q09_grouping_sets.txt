@@ -1,0 +1,30 @@
+﻿      grouping      |    value    | channel | revenue_mio_kr 
+--------------------+-------------+---------+----------------
+ category x channel | Accessories | store   |           11.9
+ category x channel | Accessories | web     |            8.2
+ category x channel | Books       | store   |            3.5
+ category x channel | Books       | web     |            6.8
+ category x channel | Clothing    | store   |           33.9
+ category x channel | Clothing    | web     |            9.2
+ category x channel | Electronics | store   |           53.5
+ category x channel | Electronics | web     |           87.3
+ category x channel | Home        | store   |           20.0
+ category x channel | Home        | web     |           12.6
+ category x channel | Shoes       | store   |           53.4
+ category x channel | Shoes       | web     |           18.2
+ category x channel | Sports      | store   |           14.7
+ category x channel | Sports      | web     |            9.4
+ category x channel | Toys        | store   |           12.8
+ category x channel | Toys        | web     |            9.3
+ region             | Hovedstaden |         |           56.4
+ region             | Midtjylland |         |           45.5
+ region             | Nordjylland |         |           22.6
+ region             | Online      |         |          161.0
+ region             | Sjælland    |         |           34.4
+ region             | Syddanmark  |         |           44.9
+ segment            | loyal       |         |           96.5
+ segment            | occasional  |         |           31.9
+ segment            | regular     |         |          236.3
+ total              | all         |         |          364.7
+(26 rows)
+

@@ -1,0 +1,19 @@
+﻿    if_bought     |   then_also    | orders_with_both | support_pct | confidence_pct 
+------------------+----------------+------------------+-------------+----------------
+ Pillow 301       | Dress 001      |             1893 |        0.68 |           63.5
+ Water Bottle 302 | Sneakers 002   |             1549 |        0.55 |           59.2
+ Puzzle 304       | Speaker 004    |             1529 |        0.55 |           59.1
+ Novel 303        | Belt 003       |              967 |        0.35 |           49.7
+ Pillow 309       | Skirt 009      |              979 |        0.35 |           47.5
+ Belt 307         | Cookbook 007   |              876 |        0.31 |           46.0
+ Ball 310         | Sandals 010    |              831 |        0.30 |           44.5
+ Pillow 317       | Shirt 017      |              803 |        0.29 |           44.5
+ Puzzle 312       | Speaker 012    |              839 |        0.30 |           44.3
+ Mug 325          | Dress 025      |              798 |        0.29 |           43.4
+ Puzzle 320       | Headphones 020 |              700 |        0.25 |           41.1
+ Ball 318         | Sandals 018    |              707 |        0.25 |           39.4
+ Pillow 333       | Shirt 033      |              633 |        0.23 |           37.9
+ Speaker 308      | Puzzle 008     |             1003 |        0.36 |           37.7
+ Mug 341          | Shirt 041      |              590 |        0.21 |           36.5
+(15 rows)
+

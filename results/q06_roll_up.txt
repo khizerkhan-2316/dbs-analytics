@@ -1,0 +1,51 @@
+﻿   region    |      city      |     store     | revenue_mio_kr 
+-------------+----------------+---------------+----------------
+ Hovedstaden | Frederiksberg  | Frederiksberg |           10.8
+ Hovedstaden | Hillerød       | Hillerød      |           11.6
+ Hovedstaden | København      | København C   |           11.2
+ Hovedstaden | København      | Nørrebro      |           11.4
+ Hovedstaden | Kongens Lyngby | Lyngby        |           11.4
+ Midtjylland | Aarhus         | Aarhus C      |           11.4
+ Midtjylland | Aarhus         | Aarhus N      |           11.6
+ Midtjylland | Herning        | Herning       |           11.2
+ Midtjylland | Randers        | Randers       |           11.3
+ Nordjylland | Aalborg        | Aalborg       |           11.3
+ Nordjylland | Hjørring       | Hjørring      |           11.3
+ Sjælland    | Holbæk         | Holbæk        |           11.5
+ Sjælland    | Næstved        | Næstved       |           11.6
+ Sjælland    | Roskilde       | Roskilde      |           11.3
+ Syddanmark  | Esbjerg        | Esbjerg       |           11.5
+ Syddanmark  | Kolding        | Kolding       |           10.9
+ Syddanmark  | Odense         | Odense C      |           11.3
+ Syddanmark  | Vejle          | Vejle         |           11.3
+(18 rows)
+
+   region    |      city      | stores | revenue_mio_kr 
+-------------+----------------+--------+----------------
+ Hovedstaden | Frederiksberg  |      1 |           10.8
+ Hovedstaden | Hillerød       |      1 |           11.6
+ Hovedstaden | København      |      2 |           22.6
+ Hovedstaden | Kongens Lyngby |      1 |           11.4
+ Midtjylland | Aarhus         |      2 |           23.0
+ Midtjylland | Herning        |      1 |           11.2
+ Midtjylland | Randers        |      1 |           11.3
+ Nordjylland | Aalborg        |      1 |           11.3
+ Nordjylland | Hjørring       |      1 |           11.3
+ Sjælland    | Holbæk         |      1 |           11.5
+ Sjælland    | Næstved        |      1 |           11.6
+ Sjælland    | Roskilde       |      1 |           11.3
+ Syddanmark  | Esbjerg        |      1 |           11.5
+ Syddanmark  | Kolding        |      1 |           10.9
+ Syddanmark  | Odense         |      1 |           11.3
+ Syddanmark  | Vejle          |      1 |           11.3
+(16 rows)
+
+   region    | stores | revenue_mio_kr 
+-------------+--------+----------------
+ Hovedstaden |      5 |           56.4
+ Midtjylland |      4 |           45.5
+ Syddanmark  |      4 |           44.9
+ Sjælland    |      3 |           34.4
+ Nordjylland |      2 |           22.6
+(5 rows)
+

@@ -1,0 +1,24 @@
+﻿--- Row counts ---
+       tbl        |  count  
+------------------+---------
+ dw.dim_store     |      20
+ oltp.products    |     500
+ dw.dim_product   |     500
+ dw.dim_date      |     731
+ dw.dim_customer  |   20000
+ oltp.customers   |   20400
+ oltp.orders      |  304699
+ dw.fact_sales    |  924903
+ oltp.order_lines | 1011012
+(9 rows)
+
+--- Checks ---
+           check           | ok 
+---------------------------+----
+ revenue reconciles        | t
+ line counts add up        | t
+ one customer per email    | t
+ cities are clean          | t
+ dim_date covers all sales | t
+(5 rows)
+

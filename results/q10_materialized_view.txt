@@ -1,0 +1,34 @@
+﻿Timing is on.
+--- A. Q7 cube computed from fact_sales ---
+ cube_rows | grand_total 
+-----------+-------------
+       101 |      247563
+(1 row)
+
+Time: 119.619 ms
+--- B. Same cube computed from the materialized view ---
+ cube_rows | grand_total 
+-----------+-------------
+       101 |      247563
+(1 row)
+
+Time: 0.607 ms
+Timing is off.
+--- C. Do A and B give exactly the same rows? (0 = yes) ---
+ differing_rows 
+----------------
+              0
+(1 row)
+
+--- D. Storage: rows and size on disk ---
+          relation           |  rows  | size  
+-----------------------------+--------+-------
+ dw.fact_sales               | 924903 | 95 MB
+ dw.mv_sales_by_product_attr |    172 | 32 kB
+(2 rows)
+
+--- E. Cost of keeping the view up to date ---
+Timing is on.
+REFRESH MATERIALIZED VIEW
+Time: 85.906 ms
+Timing is off.

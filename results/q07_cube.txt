@@ -1,0 +1,117 @@
+﻿ item_type | color  |  size  | items  
+-----------+--------+--------+--------
+ dress     | black  | medium |   2668
+ dress     | black  | small  |   5728
+ dress     | blue   | large  |   7336
+ dress     | blue   | small  |   7170
+ dress     | pastel | large  |   5865
+ dress     | pastel | small  |   3054
+ dress     | white  | large  |  31725
+ dress     | white  | small  |   4259
+ pants     | black  | medium |   5821
+ pants     | black  | small  |   2486
+ pants     | blue   | medium |   9330
+ pants     | blue   | small  |   3165
+ pants     | dark   | small  |   3075
+ pants     | pastel | medium |   2501
+ pants     | pastel | small  |  10739
+ pants     | red    | small  |  12719
+ pants     | white  | large  |   3528
+ pants     | white  | medium |   5917
+ pants     | white  | small  |   6015
+ shirt     | blue   | small  |   9217
+ shirt     | dark   | small  |   3744
+ shirt     | pastel | large  |   8087
+ shirt     | pastel | medium |   3464
+ shirt     | red    | medium |   9017
+ shirt     | white  | large  |   8780
+ shirt     | white  | medium |   2654
+ shirt     | white  | small  |   8147
+ skirt     | black  | medium |   3121
+ skirt     | black  | small  |   2769
+ skirt     | blue   | medium |   8027
+ skirt     | blue   | small  |   2569
+ skirt     | dark   | large  |   4093
+ skirt     | dark   | small  |   5487
+ skirt     | red    | large  |   7173
+ skirt     | red    | medium |   2560
+ skirt     | red    | small  |   2507
+ skirt     | white  | large  |   6379
+ skirt     | white  | medium |   3585
+ skirt     | white  | small  |  13082
+ dress     | black  | all    |   8396
+ dress     | blue   | all    |  14506
+ dress     | pastel | all    |   8919
+ dress     | white  | all    |  35984
+ pants     | black  | all    |   8307
+ pants     | blue   | all    |  12495
+ pants     | dark   | all    |   3075
+ pants     | pastel | all    |  13240
+ pants     | red    | all    |  12719
+ pants     | white  | all    |  15460
+ shirt     | blue   | all    |   9217
+ shirt     | dark   | all    |   3744
+ shirt     | pastel | all    |  11551
+ shirt     | red    | all    |   9017
+ shirt     | white  | all    |  19581
+ skirt     | black  | all    |   5890
+ skirt     | blue   | all    |  10596
+ skirt     | dark   | all    |   9580
+ skirt     | red    | all    |  12240
+ skirt     | white  | all    |  23046
+ dress     | all    | large  |  44926
+ dress     | all    | medium |   2668
+ dress     | all    | small  |  20211
+ pants     | all    | large  |   3528
+ pants     | all    | medium |  23569
+ pants     | all    | small  |  38199
+ shirt     | all    | large  |  16867
+ shirt     | all    | medium |  15135
+ shirt     | all    | small  |  21108
+ skirt     | all    | large  |  17645
+ skirt     | all    | medium |  17293
+ skirt     | all    | small  |  26414
+ dress     | all    | all    |  67805
+ pants     | all    | all    |  65296
+ shirt     | all    | all    |  53110
+ skirt     | all    | all    |  61352
+ all       | black  | medium |  11610
+ all       | black  | small  |  10983
+ all       | blue   | large  |   7336
+ all       | blue   | medium |  17357
+ all       | blue   | small  |  22121
+ all       | dark   | large  |   4093
+ all       | dark   | small  |  12306
+ all       | pastel | large  |  13952
+ all       | pastel | medium |   5965
+ all       | pastel | small  |  13793
+ all       | red    | large  |   7173
+ all       | red    | medium |  11577
+ all       | red    | small  |  15226
+ all       | white  | large  |  50412
+ all       | white  | medium |  12156
+ all       | white  | small  |  31503
+ all       | black  | all    |  22593
+ all       | blue   | all    |  46814
+ all       | dark   | all    |  16399
+ all       | pastel | all    |  33710
+ all       | red    | all    |  33976
+ all       | white  | all    |  94071
+ all       | all    | large  |  82966
+ all       | all    | medium |  58665
+ all       | all    | small  | 105932
+ all       | all    | all    | 247563
+(101 rows)
+
+       grouped_by       | groups 
+------------------------+--------
+ item_type, color, size |     39
+ item_type, color, all  |     20
+ all, color, size       |     16
+ item_type, all, size   |     12
+ all, color, all        |      6
+ item_type, all, all    |      4
+ all, all, size         |      3
+ all, all, all          |      1
+(8 rows)
+

@@ -1,0 +1,115 @@
+// ER diagram of the data warehouse (dw), textbook notation (Silberschatz ch6).
+//
+//   rectangle          entity set, attributes listed inside, primary key underlined
+//   diamond            relationship set
+//   arrow              points to the "one" side
+//   double line        total participation
+//
+// The fact table is drawn as an entity set: one entity per sold order line,
+// identified by (order_id, line_no). Each sale is linked to exactly one date,
+// store, product and customer, which gives the star shape. As in any ER diagram,
+// the foreign keys (date_key, store_key, ...) are not attributes; they are the
+// relationship sets.
+
+digraph dw_er {
+    graph [rankdir=LR, nodesep=0.5, ranksep=0.6, fontname="Helvetica", bgcolor="white"];
+    node  [fontname="Helvetica", fontsize=12];
+    edge  [arrowhead=none, penwidth=1.2];
+
+    // ---------------------------------------------------------------- entity sets
+    node [shape=plain];
+
+    fact_sales [label=<
+        <table border="2" cellborder="0" cellspacing="0" cellpadding="4">
+          <tr><td bgcolor="#f5e3c4" sides="b" border="1"><b>fact_sales</b></td></tr>
+          <tr><td align="left"><u>order_id</u></td></tr>
+          <tr><td align="left"><u>line_no</u></td></tr>
+          <tr><td align="left">quantity</td></tr>
+          <tr><td align="left">unit_price</td></tr>
+          <tr><td align="left">amount</td></tr>
+        </table>>];
+
+    dim_date [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+          <tr><td bgcolor="#dbe7f5" sides="b" border="1"><b>dim_date</b></td></tr>
+          <tr><td align="left"><u>date_key</u></td></tr>
+          <tr><td align="left">full_date</td></tr>
+          <tr><td align="left">day_of_month</td></tr>
+          <tr><td align="left">day_of_week</td></tr>
+          <tr><td align="left">day_name</td></tr>
+          <tr><td align="left">is_weekend</td></tr>
+          <tr><td align="left">month</td></tr>
+          <tr><td align="left">month_name</td></tr>
+          <tr><td align="left">quarter</td></tr>
+          <tr><td align="left">year</td></tr>
+        </table>>];
+
+    dim_store [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+          <tr><td bgcolor="#dbe7f5" sides="b" border="1"><b>dim_store</b></td></tr>
+          <tr><td align="left"><u>store_key</u></td></tr>
+          <tr><td align="left">store_id</td></tr>
+          <tr><td align="left">name</td></tr>
+          <tr><td align="left">city</td></tr>
+          <tr><td align="left">region</td></tr>
+          <tr><td align="left">channel</td></tr>
+        </table>>];
+
+    dim_product [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+          <tr><td bgcolor="#dbe7f5" sides="b" border="1"><b>dim_product</b></td></tr>
+          <tr><td align="left"><u>product_key</u></td></tr>
+          <tr><td align="left">product_id</td></tr>
+          <tr><td align="left">name</td></tr>
+          <tr><td align="left">item_type</td></tr>
+          <tr><td align="left">category</td></tr>
+          <tr><td align="left">color</td></tr>
+          <tr><td align="left">size</td></tr>
+          <tr><td align="left">list_price</td></tr>
+        </table>>];
+
+    dim_customer [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+          <tr><td bgcolor="#dbe7f5" sides="b" border="1"><b>dim_customer</b></td></tr>
+          <tr><td align="left"><u>customer_key</u></td></tr>
+          <tr><td align="left">customer_id</td></tr>
+          <tr><td align="left">city</td></tr>
+          <tr><td align="left">country</td></tr>
+          <tr><td align="left">segment</td></tr>
+        </table>>];
+
+    // ---------------------------------------------------------------- relationship sets
+    node [shape=diamond, style=filled, fillcolor=white, width=1.5, height=0.8, fixedsize=true];
+
+    on_date;
+    at_store;
+    of_product;
+    by_customer;
+
+    // ---------------------------------------------------------------- edges
+    // "black:invis:black" draws a double line (total participation of fact_sales).
+    // The arrow points to the dimension: each sale has exactly one date, store,
+    // product and customer.
+    //
+    // Left side: written dimension -> diamond -> fact with dir=back, so the
+    // dimensions are placed to the left of the fact table while the arrows
+    // still point at the dimensions.
+
+    dim_date  -> on_date    [dir=back, arrowtail=normal];
+    on_date   -> fact_sales [color="black:invis:black"];
+
+    dim_store -> at_store   [dir=back, arrowtail=normal];
+    at_store  -> fact_sales [color="black:invis:black"];
+
+    // Right side.
+    fact_sales -> of_product   [color="black:invis:black"];
+    of_product -> dim_product  [arrowhead=normal];
+
+    fact_sales  -> by_customer  [color="black:invis:black"];
+    by_customer -> dim_customer [arrowhead=normal];
+
+    {rank=same; dim_date; dim_store;}
+    {rank=same; on_date; at_store;}
+    {rank=same; of_product; by_customer;}
+    {rank=same; dim_product; dim_customer;}
+}

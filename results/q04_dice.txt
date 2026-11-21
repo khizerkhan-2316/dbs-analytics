@@ -1,0 +1,12 @@
+﻿   region    | quarter |  category   | items | revenue_mio_kr 
+-------------+---------+-------------+-------+----------------
+ Hovedstaden | Q3      | Clothing    |  5960 |           2.09
+ Hovedstaden | Q3      | Electronics |  2365 |           3.24
+ Hovedstaden | Q4      | Clothing    |  9437 |           3.27
+ Hovedstaden | Q4      | Electronics |  3876 |           5.11
+ Midtjylland | Q3      | Clothing    |  4756 |           1.67
+ Midtjylland | Q3      | Electronics |  2003 |           2.65
+ Midtjylland | Q4      | Clothing    |  7790 |           2.72
+ Midtjylland | Q4      | Electronics |  3160 |           4.29
+(8 rows)
+
