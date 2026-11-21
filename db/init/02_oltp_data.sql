@@ -183,34 +183,59 @@ FROM raw;
 -- ---------------------------------------------------------------------------
 -- Order lines (about 1 million)
 -- ---------------------------------------------------------------------------
+-- Each line's product is picked in two steps:
+--   1. a category, weighted by the order's channel (web orders lean towards
+--      Electronics and Books, store orders towards Clothing and Shoes)
+--   2. a product within that category, where low product ids are more popular
+-- Category of product p is 1 + (p - 1) % 8, so product = category + 8 * k.
 WITH o AS (
-    SELECT order_id,
-           1 + floor(random() * 5.6)::int                AS n_lines,
-           1 + floor(500 * power(random(), 1.6))::int    AS first_product,
-           random()                                      AS r_pair
-    FROM orders
+    SELECT o.order_id,
+           s.channel,
+           1 + floor(random() * 5.6)::int AS n_lines,
+           random()                       AS r_pair
+    FROM orders o
+    JOIN stores s USING (store_id)
 ),
-l AS (
+picked AS (
     SELECT o.order_id,
            k AS line_no,
-           CASE WHEN k = 1 THEN o.first_product
-                WHEN k = 2 AND o.first_product <= 60 AND o.r_pair < 0.55
-                     THEN o.first_product + 300           -- the co-purchase pattern
-                ELSE 1 + floor(500 * power(random(), 1.6))::int
-           END AS product_id,
+           o.r_pair,
+           CASE o.channel
+               --                Electronics x5, Books x3, the rest x2  (20 slots)
+               WHEN 'web'   THEN (ARRAY[4,4,4,4,4, 7,7,7, 5,5, 6,6, 8,8, 3,3, 1,1, 2,2])
+                                     [1 + floor(random() * 20)::int]
+               --                Clothing x5, Shoes x4, Books x1, the rest x2  (20 slots)
+               ELSE                 (ARRAY[1,1,1,1,1, 2,2,2,2, 7, 5,5, 6,6, 8,8, 3,3, 4,4])
+                                     [1 + floor(random() * 20)::int]
+           END AS category_id,
+           floor(62 * power(random(), 1.6))::int AS rank_in_category,
            random() AS r_qty
     FROM o
     CROSS JOIN LATERAL generate_series(1, o.n_lines) AS k
+),
+l AS (
+    SELECT order_id,
+           line_no,
+           r_qty,
+           category_id + 8 * rank_in_category AS product_id,
+           r_pair,
+           first_value(category_id + 8 * rank_in_category)
+               OVER (PARTITION BY order_id ORDER BY line_no) AS first_product
+    FROM picked
 )
 INSERT INTO order_lines (order_id, line_no, product_id, quantity, unit_price)
 SELECT l.order_id,
        l.line_no,
-       l.product_id,
-       CASE WHEN l.r_qty < 0.003 THEN -1                  -- bad data
-            WHEN l.r_qty < 0.005 THEN 0                   -- bad data
+       CASE WHEN l.line_no = 2 AND l.first_product <= 60 AND l.r_pair < 0.55
+                 THEN l.first_product + 300                -- the co-purchase pattern
+            ELSE l.product_id END,
+       CASE WHEN l.r_qty < 0.003 THEN -1                   -- bad data
+            WHEN l.r_qty < 0.005 THEN 0                    -- bad data
             ELSE 1 + floor(power((l.r_qty - 0.005) / 0.995, 3) * 3)::int END,
        p.price
 FROM l
-JOIN products p USING (product_id);
+JOIN products p ON p.product_id = CASE WHEN l.line_no = 2 AND l.first_product <= 60 AND l.r_pair < 0.55
+                                       THEN l.first_product + 300
+                                       ELSE l.product_id END;
 
 ANALYZE;
