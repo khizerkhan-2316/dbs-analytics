@@ -1,0 +1,109 @@
+<?xml version="1.0" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="473pt" height="470pt" viewBox="0.00 0.00 473.00 470.00">
+<g id="graph0" class="graph" transform="translate(4,466) scale(1)" data-name="dw_star">
+
+<polygon fill="white" stroke="none" points="-4,4 -4,-466 469,-466 469,4 -4,4"/>
+<!-- fact_sales -->
+<g id="node1" class="node" pointer-events="visible" data-name="fact_sales">
+
+<polygon fill="#f5e3c4" stroke="none" points="174.5,-296 174.5,-320 283.5,-320 283.5,-296 174.5,-296"/>
+<polyline fill="none" stroke="black" points="174.5,-296 283.5,-296"/>
+<text text-anchor="start" x="199.98" y="-305.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">fact_sales</text>
+<text text-anchor="start" x="178.5" y="-281.2" font-family="Helvetica,sans-Serif" font-size="12.00">date_key (FK)</text>
+<text text-anchor="start" x="178.5" y="-259.2" font-family="Helvetica,sans-Serif" font-size="12.00">store_key (FK)</text>
+<text text-anchor="start" x="178.5" y="-237.2" font-family="Helvetica,sans-Serif" font-size="12.00">product_key (FK)</text>
+<text text-anchor="start" x="178.32" y="-215.2" font-family="Helvetica,sans-Serif" font-size="12.00">customer_key (FK)</text>
+<text text-anchor="start" x="178.5" y="-194.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00">order_id</text>
+<text text-anchor="start" x="178.5" y="-172.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00">line_no</text>
+<text text-anchor="start" x="178.5" y="-149.2" font-family="Helvetica,sans-Serif" font-size="12.00">quantity</text>
+<text text-anchor="start" x="178.5" y="-127.2" font-family="Helvetica,sans-Serif" font-size="12.00">unit_price</text>
+<text text-anchor="start" x="178.5" y="-105.2" font-family="Helvetica,sans-Serif" font-size="12.00">amount</text>
+<polygon fill="none" stroke="black" stroke-width="2" points="173,-97 173,-321 284,-321 284,-97 173,-97"/>
+</g>
+<!-- dim_product -->
+<g id="node4" class="node" pointer-events="visible" data-name="dim_product">
+
+<polygon fill="#dbe7f5" stroke="none" points="377,-371 377,-395 459,-395 459,-371 377,-371"/>
+<polyline fill="none" stroke="black" points="377,-371 459,-371"/>
+<text text-anchor="start" x="381.67" y="-380.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">dim_product</text>
+<text text-anchor="start" x="381" y="-357.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00">product_key</text>
+<text text-anchor="start" x="381" y="-334.2" font-family="Helvetica,sans-Serif" font-size="12.00">product_id</text>
+<text text-anchor="start" x="381" y="-312.2" font-family="Helvetica,sans-Serif" font-size="12.00">name</text>
+<text text-anchor="start" x="381" y="-290.2" font-family="Helvetica,sans-Serif" font-size="12.00">item_type</text>
+<text text-anchor="start" x="381" y="-268.2" font-family="Helvetica,sans-Serif" font-size="12.00">category</text>
+<text text-anchor="start" x="381" y="-246.2" font-family="Helvetica,sans-Serif" font-size="12.00">color</text>
+<text text-anchor="start" x="381" y="-224.2" font-family="Helvetica,sans-Serif" font-size="12.00">size</text>
+<text text-anchor="start" x="381" y="-202.2" font-family="Helvetica,sans-Serif" font-size="12.00">list_price</text>
+<polygon fill="none" stroke="black" points="376,-194 376,-396 460,-396 460,-194 376,-194"/>
+</g>
+<!-- fact_sales&#45;&gt;dim_product -->
+<g id="edge3" class="edge" data-name="fact_sales-&gt;dim_product">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M284.5,-241C346.92,-241 314.24,-345.15 364.4,-358.58"/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="363.85,-362.04 374.2,-359.78 364.7,-355.09 363.85,-362.04"/>
+</g>
+<!-- dim_customer -->
+<g id="node5" class="node" pointer-events="visible" data-name="dim_customer">
+
+<polygon fill="#dbe7f5" stroke="none" points="372,-111 372,-135 464,-135 464,-111 372,-111"/>
+<polyline fill="none" stroke="black" points="372,-111 464,-111"/>
+<text text-anchor="start" x="376.99" y="-120.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">dim_customer</text>
+<text text-anchor="start" x="376" y="-97.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00">customer_key</text>
+<text text-anchor="start" x="376" y="-74.2" font-family="Helvetica,sans-Serif" font-size="12.00">customer_id</text>
+<text text-anchor="start" x="376" y="-52.2" font-family="Helvetica,sans-Serif" font-size="12.00">city</text>
+<text text-anchor="start" x="376" y="-30.2" font-family="Helvetica,sans-Serif" font-size="12.00">country</text>
+<text text-anchor="start" x="376" y="-8.2" font-family="Helvetica,sans-Serif" font-size="12.00">segment</text>
+<polygon fill="none" stroke="black" points="371,0 371,-136 465,-136 465,0 371,0"/>
+</g>
+<!-- fact_sales&#45;&gt;dim_customer -->
+<g id="edge4" class="edge" data-name="fact_sales-&gt;dim_customer">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M284.5,-219C345.54,-219 311.01,-115.28 359.36,-101.5"/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="359.73,-104.99 369.2,-100.23 358.83,-98.04 359.73,-104.99"/>
+</g>
+<!-- dim_date -->
+<g id="node2" class="node" pointer-events="visible" data-name="dim_date">
+
+<polygon fill="#dbe7f5" stroke="none" points="1,-437 1,-461 85,-461 85,-437 1,-437"/>
+<polyline fill="none" stroke="black" points="1,-437 85,-437"/>
+<text text-anchor="start" x="16.66" y="-446.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">dim_date</text>
+<text text-anchor="start" x="5" y="-423.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00">date_key</text>
+<text text-anchor="start" x="5" y="-400.2" font-family="Helvetica,sans-Serif" font-size="12.00">full_date</text>
+<text text-anchor="start" x="4.97" y="-378.2" font-family="Helvetica,sans-Serif" font-size="12.00">day_of_month</text>
+<text text-anchor="start" x="5" y="-356.2" font-family="Helvetica,sans-Serif" font-size="12.00">day_of_week</text>
+<text text-anchor="start" x="5" y="-334.2" font-family="Helvetica,sans-Serif" font-size="12.00">day_name</text>
+<text text-anchor="start" x="5" y="-312.2" font-family="Helvetica,sans-Serif" font-size="12.00">is_weekend</text>
+<text text-anchor="start" x="5" y="-290.2" font-family="Helvetica,sans-Serif" font-size="12.00">month</text>
+<text text-anchor="start" x="5" y="-268.2" font-family="Helvetica,sans-Serif" font-size="12.00">month_name</text>
+<text text-anchor="start" x="5" y="-246.2" font-family="Helvetica,sans-Serif" font-size="12.00">quarter</text>
+<text text-anchor="start" x="5" y="-224.2" font-family="Helvetica,sans-Serif" font-size="12.00">year</text>
+<polygon fill="none" stroke="black" points="0,-216 0,-462 86,-462 86,-216 0,-216"/>
+</g>
+<!-- dim_date&#45;&gt;fact_sales -->
+<g id="edge1" class="edge" data-name="dim_date-&gt;fact_sales">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M97.64,-424.6C153.18,-409.96 104.07,-285 173.5,-285"/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="97.32,-421.12 87.8,-425.78 98.15,-428.07 97.32,-421.12"/>
+</g>
+<!-- dim_store -->
+<g id="node3" class="node" pointer-events="visible" data-name="dim_store">
+
+<polygon fill="#dbe7f5" stroke="none" points="10,-133 10,-157 77,-157 77,-133 10,-133"/>
+<polyline fill="none" stroke="black" points="10,-133 77,-133"/>
+<text text-anchor="start" x="14.82" y="-142.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">dim_store</text>
+<text text-anchor="start" x="14" y="-119.2" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="12.00">store_key</text>
+<text text-anchor="start" x="14" y="-96.2" font-family="Helvetica,sans-Serif" font-size="12.00">store_id</text>
+<text text-anchor="start" x="14" y="-74.2" font-family="Helvetica,sans-Serif" font-size="12.00">name</text>
+<text text-anchor="start" x="14" y="-52.2" font-family="Helvetica,sans-Serif" font-size="12.00">city</text>
+<text text-anchor="start" x="14" y="-30.2" font-family="Helvetica,sans-Serif" font-size="12.00">region</text>
+<text text-anchor="start" x="14" y="-8.2" font-family="Helvetica,sans-Serif" font-size="12.00">channel</text>
+<polygon fill="none" stroke="black" points="8.5,0 8.5,-158 77.5,-158 77.5,0 8.5,0"/>
+</g>
+<!-- dim_store&#45;&gt;fact_sales -->
+<g id="edge2" class="edge" data-name="dim_store-&gt;fact_sales">
+
+<path fill="none" stroke="black" stroke-width="1.2" d="M89.64,-123.31C147.78,-137.52 102.1,-263 173.5,-263"/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="90.13,-119.84 79.8,-122.2 89.35,-126.8 90.13,-119.84"/>
+</g>
+</g>
+</svg>
