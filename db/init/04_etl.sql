@@ -1,9 +1,33 @@
 -- 04_etl.sql
 -- Extract from oltp, transform (clean, merge, derive), load into the star schema in dw.
 -- (ch11 slides 10 to 11.)
+--
+-- Cleaning rules:
+--   C1  Duplicate customers: rows with the same email after lower() and trim() are one
+--       person. The lowest customer_id survives.
+--   C2  City names: trimmed, capitalised and mapped from known aliases
+--       ('Århus' -> 'Aarhus', 'Copenhagen' -> 'København', 'Ålborg' -> 'Aalborg').
+--
+-- Derived attributes:
+--   D2  customer segment from the number of completed orders:
+--       occasional (0-8), regular (9-20), loyal (21+)
+--   D3  dim_date is generated from the calendar, it has no source table
+--
 -- The script can be run again at any time. It empties dw and loads everything from scratch.
 
-SET search_path TO dw, public;
+CREATE SCHEMA IF NOT EXISTS etl;
+SET search_path TO dw, etl, public;
+
+-- Rule C2: clean up a city name.
+CREATE OR REPLACE FUNCTION etl.clean_city(raw text) RETURNS text
+LANGUAGE sql IMMUTABLE AS $$
+    SELECT CASE lower(trim(raw))
+               WHEN 'århus'      THEN 'Aarhus'
+               WHEN 'copenhagen' THEN 'København'
+               WHEN 'ålborg'     THEN 'Aalborg'
+               ELSE initcap(trim(raw))
+           END
+$$;
 
 BEGIN;
 
@@ -11,7 +35,7 @@ TRUNCATE dw.fact_sales, dw.dim_date, dw.dim_product, dw.dim_store, dw.dim_custom
     RESTART IDENTITY;
 
 -- ---------------------------------------------------------------------------
--- dim_date: one row per day in the period covered by the orders
+-- dim_date (D3): one row per day in the period covered by the orders
 -- ---------------------------------------------------------------------------
 INSERT INTO dw.dim_date
 SELECT to_char(d, 'YYYYMMDD')::int,
@@ -57,5 +81,51 @@ ORDER BY store_id;
 
 INSERT INTO dw.etl_log (step, rows, note)
 SELECT 'dim_store loaded', count(*), NULL FROM dw.dim_store;
+
+-- ---------------------------------------------------------------------------
+-- Customers: C1 duplicates, C2 city spelling, D2 segment
+-- ---------------------------------------------------------------------------
+
+-- C1: map every source customer to the id that survives (the lowest id per email).
+CREATE TEMP TABLE customer_map ON COMMIT DROP AS
+SELECT customer_id,
+       min(customer_id) OVER (PARTITION BY lower(trim(email))) AS survivor_id
+FROM oltp.customers;
+
+INSERT INTO dw.etl_log (step, rows, note)
+SELECT 'C1 duplicate customers merged', count(*),
+       'source rows that point to another surviving customer'
+FROM customer_map
+WHERE customer_id <> survivor_id;
+
+INSERT INTO dw.etl_log (step, rows, note)
+SELECT 'C2 city names corrected', count(*),
+       'surviving customers whose city spelling was changed'
+FROM oltp.customers c
+JOIN customer_map m ON m.customer_id = c.customer_id AND m.customer_id = m.survivor_id
+WHERE etl.clean_city(c.city) <> c.city;
+
+-- D2: completed orders per surviving customer.
+CREATE TEMP TABLE customer_orders ON COMMIT DROP AS
+SELECT m.survivor_id, count(*) AS n_orders
+FROM oltp.orders o
+JOIN customer_map m USING (customer_id)
+WHERE o.status = 'completed'
+GROUP BY m.survivor_id;
+
+INSERT INTO dw.dim_customer (customer_id, city, country, segment)
+SELECT c.customer_id,
+       etl.clean_city(c.city),
+       c.country,
+       CASE WHEN coalesce(co.n_orders, 0) <= 8 THEN 'occasional'
+            WHEN co.n_orders <= 20            THEN 'regular'
+            ELSE 'loyal' END
+FROM oltp.customers c
+JOIN customer_map m ON m.customer_id = c.customer_id AND m.customer_id = m.survivor_id
+LEFT JOIN customer_orders co ON co.survivor_id = c.customer_id
+ORDER BY c.customer_id;
+
+INSERT INTO dw.etl_log (step, rows, note)
+SELECT 'dim_customer loaded', count(*), NULL FROM dw.dim_customer;
 
 COMMIT;
